@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhairya Anand | Mutual Funds &amp; Data Analytics</title>
+<meta name="description" content="Dhairya Anand: BBA Analytics &amp; Big Data graduate and CFA Level I candidate working in mutual fund operations and building Python, Power BI and forecasting projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070b12;
+    --bg2: #0d131c;
+    --surface: rgba(255,255,255,0.045);
+    --surface-hover: rgba(255,255,255,0.08);
+    --text: #eaf0f4;
+    --muted: #94a2ad;
+    --line: rgba(255,255,255,0.10);
+    --accent: #38e1b8;
+    --accent2: #5b8cff;
+    --gold: #f5c451;
+    --glow: rgba(56,225,184,0.18);
+    --shadow: 0 20px 60px rgba(0,0,0,0.5);
+    --on-accent: #04110d;
+  }
+  [data-theme="light"] {
+    --bg: #f5f7f3;
+    --bg2: #ffffff;
+    --surface: rgba(255,255,255,0.85);
+    --surface-hover: #ffffff;
+    --text: #131a20;
+    --muted: #55626d;
+    --line: rgba(0,0,0,0.10);
+    --accent: #0b8a70;
+    --accent2: #3558e0;
+    --gold: #b7791f;
+    --glow: rgba(11,138,112,0.14);
+    --shadow: 0 20px 44px rgba(20,30,40,0.12);
+    --on-accent: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65; overflow-x: hidden; transition: background .4s ease, color .4s ease;
+  }
+  h1, h2, h3, .brand { font-family: "Space Grotesk", "Inter", sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  button { font-family: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; position: relative; z-index: 2; }
+
+  /* background */
+  .bg-grid { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 20%, #000 0%, transparent 70%); }
+  .blob { position: fixed; border-radius: 50%; filter: blur(100px); z-index: 0; pointer-events: none; animation: float 20s ease-in-out infinite; }
+  .blob.b1 { width: 460px; height: 460px; background: var(--glow); top: -140px; left: -100px; }
+  .blob.b2 { width: 520px; height: 520px; background: rgba(91,140,255,0.15); bottom: -180px; right: -120px; animation-delay: -8s; }
+  .blob.b3 { width: 300px; height: 300px; background: rgba(245,196,81,0.10); top: 45%; left: 55%; animation-delay: -4s; }
+  @keyframes float { 0%,100% { transform: translate(0,0) scale(1);} 50% { transform: translate(40px,-34px) scale(1.1);} }
+  #glow { position: fixed; width: 420px; height: 420px; border-radius: 50%; pointer-events: none; z-index: 1;
+    background: radial-gradient(circle, var(--glow), transparent 65%); transform: translate(-50%,-50%); left: -500px; top: -500px; }
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 100; background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold)); }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px); background: color-mix(in srgb, var(--bg) 72%, transparent); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .brand { font-weight: 700; color: var(--text); letter-spacing: -.02em; font-size: 1.15rem; }
+  .brand span { color: var(--accent); }
+  .menu { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .menu a { color: var(--muted); font-size: .92rem; padding: 8px 13px; border-radius: 9px; transition: color .25s, background .25s; display: block; }
+  .menu a:hover { color: var(--text); background: var(--surface-hover); }
+  .menu a.active { color: var(--accent); background: var(--surface); }
+  #themeBtn { background: var(--surface); border: 1px solid var(--line); color: var(--text); width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 1rem; transition: transform .3s, border-color .3s; margin-left: 6px; }
+  #themeBtn:hover { transform: rotate(25deg) scale(1.08); border-color: var(--accent); }
+  #burger { display: none; background: none; border: 0; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+  @media (max-width: 760px) {
+    #burger { display: block; }
+    .menu { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--bg2); border-bottom: 1px solid var(--line); padding: 0 16px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .4s ease, opacity .3s, padding .4s; }
+    .menu.open { max-height: 420px; opacity: 1; padding: 10px 16px 16px; }
+    #themeBtn { margin: 6px 0 0; width: 100%; }
+  }
+
+  /* hero */
+  header.hero { min-height: 92vh; display: flex; align-items: center; padding: 50px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; width: 100%; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 34px; } .hero-visual { order: -1; max-width: 420px; margin: 0 auto; width: 100%; } }
+  .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--line); background: var(--surface); padding: 7px 15px; border-radius: 999px; margin-bottom: 22px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--glow);} 70% { box-shadow: 0 0 0 10px transparent;} 100% { box-shadow: 0 0 0 0 transparent;} }
+  h1 { font-size: clamp(2.4rem, 6.4vw, 4.1rem); line-height: 1.05; margin: 0 0 16px; letter-spacing: -.035em; }
+  .grad { background: linear-gradient(100deg, var(--accent), var(--accent2) 60%, var(--gold)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
+  @keyframes shine { to { background-position: 200% center; } }
+  .typing { font-size: 1.25rem; color: var(--muted); min-height: 1.9em; margin-bottom: 14px; }
+  .typing b { color: var(--text); font-weight: 600; }
+  .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); margin-left: 3px; vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .lead { color: var(--muted); max-width: 560px; margin: 0 0 30px; font-size: 1.04rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: .95rem; border: 1px solid var(--line); background: var(--surface); color: var(--text); transition: transform .25s, box-shadow .25s, border-color .25s; cursor: pointer; }
+  .btn:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 30px var(--glow); }
+  .btn.primary { background: linear-gradient(100deg, var(--accent), var(--accent2)); color: var(--on-accent); border: 0; }
+  .btn.small { padding: 9px 16px; font-size: .88rem; }
+
+  /* hero visual */
+  .hero-visual { position: relative; }
+  .hero-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 26px; box-shadow: var(--shadow); backdrop-filter: blur(12px); transition: transform .15s ease-out; }
+  .who { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .avatar { flex: none; width: 66px; height: 66px; border-radius: 20px; display: grid; place-items: center; font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--on-accent); background: linear-gradient(135deg, var(--accent), var(--accent2)); animation: bob 5s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(0);} 50% { transform: translateY(-5px) rotate(-3deg);} }
+  .who h3 { margin: 0; font-size: 1.15rem; }
+  .who p { margin: 0; color: var(--muted); font-size: .88rem; }
+  .spark { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 8px; margin-bottom: 14px; }
+  .spark small { display: flex; justify-content: space-between; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+  .spark small b { color: var(--accent); }
+  .spark svg { width: 100%; height: 96px; display: block; margin-top: 6px; }
+  .spark .line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s .5s ease forwards; }
+  .spark .area { opacity: 0; animation: fadein 1.2s 2s ease forwards; }
+  .spark .pt { fill: var(--accent); opacity: 0; animation: fadein .4s 3s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fadein { to { opacity: 1; } }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat { text-align: center; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 4px; transition: transform .3s, border-color .3s; }
+  .stat:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .stat b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.4rem; color: var(--accent); line-height: 1.2; }
+  .stat span { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .chip-float { position: absolute; z-index: 3; padding: 7px 13px; border-radius: 999px; font-size: .78rem; font-weight: 600; background: var(--bg2); border: 1px solid var(--line); box-shadow: var(--shadow); animation: bob 6s ease-in-out infinite; }
+  .chip-float.c1 { top: -14px; right: 18px; color: var(--accent); }
+  .chip-float.c2 { bottom: 60px; left: -22px; color: var(--gold); animation-delay: -2s; }
+  .chip-float.c3 { bottom: -14px; right: 34px; color: var(--accent2); animation-delay: -4s; }
+  @media (max-width: 480px) { .chip-float.c2 { left: -6px; } }
+
+  /* marquee */
+  .marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 15px 0; background: var(--surface); position: relative; z-index: 2; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .track { display: flex; gap: 44px; width: max-content; animation: scroll 38s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .track span { white-space: nowrap; font-weight: 600; font-size: .9rem; color: var(--muted); }
+  .track span::after { content: " ▲"; color: var(--accent); font-size: .7rem; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* sections */
+  section { padding: 92px 0 20px; }
+  .sec-head { margin-bottom: 32px; max-width: 620px; }
+  .sec-head small { color: var(--accent); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .76rem; }
+  h2 { font-size: clamp(1.8rem, 4.2vw, 2.5rem); margin: 6px 0 8px; letter-spacing: -.025em; line-height: 1.15; }
+  .sec-head p { margin: 0; color: var(--muted); }
+
+  .reveal { opacity: 0; transform: translateY(34px); transition: opacity .85s cubic-bezier(.2,.7,.2,1), transform .85s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* projects */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .chip { background: var(--surface); border: 1px solid var(--line); color: var(--muted); padding: 8px 17px; border-radius: 999px; font-size: .88rem; cursor: pointer; transition: all .25s; }
+  .chip:hover { color: var(--text); border-color: var(--accent); }
+  .chip.on { background: linear-gradient(100deg, var(--accent), var(--accent2)); border-color: transparent; color: var(--on-accent); font-weight: 700; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; cursor: pointer; overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .35s, opacity .3s; }
+  .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(420px circle at var(--mx,50%) var(--my,0%), var(--glow), transparent 45%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .card::after { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .5s ease; }
+  .card:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: var(--shadow); }
+  .card:hover::before { opacity: 1; }
+  .card:hover::after { width: 100%; }
+  .card.fade { opacity: 0; transform: scale(.94); }
+  .card.gone { display: none; }
+  .card.feature { grid-column: 1 / -1; }
+  .icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.45rem; background: var(--bg2); border: 1px solid var(--line); margin-bottom: 14px; transition: transform .4s; }
+  .card:hover .icon { transform: rotate(-8deg) scale(1.12); }
+  .meta { font-size: .74rem; color: var(--gold); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+  .card h3 { margin: 0 0 8px; font-size: 1.2rem; letter-spacing: -.01em; }
+  .card p { margin: 0 0 16px; color: var(--muted); font-size: .94rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .tag { font-size: .74rem; padding: 4px 11px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 600; transition: transform .2s, background .2s; }
+  .tag:hover { transform: translateY(-2px) scale(1.06); background: color-mix(in srgb, var(--accent) 26%, transparent); }
+  .more { margin-top: 16px; font-size: .88rem; font-weight: 700; color: var(--accent); }
+  .more i { display: inline-block; font-style: normal; transition: transform .25s; }
+  .card:hover .more i { transform: translateX(6px); }
+
+  /* modal */
+  #modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgba(3,6,10,.68); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  #modal.open { opacity: 1; pointer-events: auto; }
+  .sheet { width: min(640px, 100%); max-height: 86vh; overflow: auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; padding: 32px; box-shadow: var(--shadow); transform: translateY(30px) scale(.96); transition: transform .4s cubic-bezier(.2,.8,.2,1); position: relative; }
+  #modal.open .sheet { transform: none; }
+  .sheet h3 { margin: 0 34px 6px 0; font-size: 1.5rem; }
+  .sheet h4 { margin: 20px 0 8px; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+  .sheet p, .sheet li { color: var(--muted); font-size: .96rem; }
+  .sheet ul { padding-left: 20px; margin: 0; }
+  .sheet li { margin-bottom: 6px; }
+  .x { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 1.05rem; cursor: pointer; transition: transform .3s; }
+  .x:hover { transform: rotate(90deg); }
+
+  /* demos */
+  .demos { display: grid; gap: 22px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 900px) { .demos { grid-template-columns: 1fr; } }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px; backdrop-filter: blur(10px); }
+  .panel h3 { margin: 0 0 4px; font-size: 1.25rem; }
+  .panel .sub { margin: 0 0 20px; color: var(--muted); font-size: .9rem; }
+  .field { margin-bottom: 16px; }
+  .field label { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
+  .field label b { color: var(--text); font-weight: 600; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 6px; background: var(--line); outline: none; cursor: pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: 3px solid var(--bg2); box-shadow: 0 0 0 1px var(--accent); transition: transform .2s; }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg2); }
+  .out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 10px; }
+  .out div { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 11px 10px; }
+  .out small { display: block; font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .out b { font-family: "Space Grotesk", sans-serif; font-size: 1.02rem; }
+  .out .big b { color: var(--accent); }
+  @media (max-width: 480px) { .out b { font-size: .86rem; } }
+  .chart { position: relative; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart .tip { position: absolute; top: 0; pointer-events: none; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: .75rem; white-space: nowrap; opacity: 0; transition: opacity .15s; transform: translateX(-50%); box-shadow: var(--shadow); }
+  .legend { display: flex; gap: 16px; font-size: .78rem; color: var(--muted); margin-top: 4px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+  .note { font-size: .75rem; color: var(--muted); margin: 12px 0 0; }
+
+  /* quiz */
+  .qbar { height: 5px; border-radius: 5px; background: var(--line); overflow: hidden; margin-bottom: 18px; }
+  .qbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .5s ease; }
+  .qstep { font-size: .75rem; color: var(--accent); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .qtext { font-size: 1.08rem; font-weight: 600; margin: 6px 0 14px; font-family: "Space Grotesk", sans-serif; }
+  .opts { display: grid; gap: 9px; }
+  .opt { text-align: left; background: var(--bg2); border: 1px solid var(--line); color: var(--text); padding: 12px 15px; border-radius: 12px; cursor: pointer; font-size: .93rem; transition: transform .2s, border-color .2s, background .2s; }
+  .opt:hover { transform: translateX(6px); border-color: var(--accent); background: var(--surface-hover); }
+  .qfade { animation: qin .45s ease; }
+  @keyframes qin { from { opacity: 0; transform: translateX(24px);} to { opacity: 1; transform: none;} }
+  .res-label { font-family: "Space Grotesk", sans-serif; font-size: 1.7rem; font-weight: 700; margin: 4px 0 2px; }
+  .meter { margin: 12px 0; }
+  .meter label { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); margin-bottom: 5px; }
+  .meter .bar { height: 9px; border-radius: 9px; background: var(--line); overflow: hidden; }
+  .meter .bar i { display: block; height: 100%; width: 0; border-radius: 9px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 1s cubic-bezier(.2,.8,.2,1); }
+  .meter.req .bar i { background: linear-gradient(90deg, var(--gold), #ef7d57); }
+  .res-note { font-size: .9rem; color: var(--muted); margin: 14px 0; }
+
+  /* timeline */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), var(--accent2), transparent); }
+  .job { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; margin-bottom: 22px; transition: transform .3s, border-color .3s; }
+  .job:hover { transform: translateX(8px); border-color: var(--accent); }
+  .job::before { content: ""; position: absolute; left: -32px; top: 30px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 0 5px var(--glow); }
+  .when { font-size: .78rem; color: var(--accent); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .job h3 { margin: 4px 0 2px; font-size: 1.2rem; }
+  .org { color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
+  .job ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: .94rem; }
+  .job li { margin-bottom: 6px; }
+
+  /* skills tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab { background: var(--surface); border: 1px solid var(--line); color: var(--muted); padding: 10px 18px; border-radius: 12px; cursor: pointer; font-size: .9rem; font-weight: 600; transition: all .25s; }
+  .tab:hover { color: var(--text); border-color: var(--accent); }
+  .tab.on { background: var(--bg2); color: var(--accent); border-color: var(--accent); box-shadow: 0 8px 24px var(--glow); }
+  .tabpane { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; min-height: 120px; }
+  .tabpane .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; font-size: .92rem; animation: pop .5s both; transition: transform .2s, border-color .2s; }
+  .pill:hover { transform: translateY(-3px); border-color: var(--accent); }
+  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.9);} to { opacity: 1; transform: none;} }
+
+  /* certs */
+  .certs { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-bottom: 20px; }
+  .cert { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; transition: transform .3s, border-color .3s; position: relative; overflow: hidden; }
+  .cert:hover { transform: translateY(-6px) rotate(-.6deg); border-color: var(--gold); }
+  .cert .yr { font-size: .74rem; color: var(--gold); font-weight: 700; letter-spacing: .08em; }
+  .cert h3 { margin: 6px 0 6px; font-size: 1.02rem; line-height: 1.35; }
+  .cert p { margin: 0; color: var(--muted); font-size: .88rem; }
+  .edu { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .edu .cert:hover { border-color: var(--accent); }
+  .edu .cert .yr { color: var(--accent); }
+
+  /* contact */
+  .contact-box { text-align: center; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 13%, transparent), color-mix(in srgb, var(--accent2) 13%, transparent)); border: 1px solid var(--line); border-radius: 28px; padding: 60px 26px; position: relative; overflow: hidden; }
+  .contact-box::before { content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%; background: var(--glow); filter: blur(70px); top: -140px; left: 50%; transform: translateX(-50%); }
+  .contact-box > * { position: relative; }
+  .contact-box p { color: var(--muted); max-width: 540px; margin: 12px auto 28px; }
+  .contact-box .links { justify-content: center; }
+  footer { padding: 40px 0 56px; text-align: center; color: var(--muted); font-size: .88rem; }
+  #toTop { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 46px; height: 46px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg2); color: var(--accent); font-size: 1.2rem; cursor: pointer; opacity: 0; transform: translateY(20px); transition: all .3s; pointer-events: none; }
+  #toTop.show { opacity: 1; transform: none; pointer-events: auto; }
+  #toTop:hover { border-color: var(--accent); transform: translateY(-4px); }
+  #toast { position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 40px); background: var(--accent); color: var(--on-accent); padding: 10px 20px; border-radius: 12px; font-weight: 700; opacity: 0; transition: all .35s; z-index: 300; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+    .spark .line { stroke-dashoffset: 0; } .spark .area, .spark .pt { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="bg-grid"></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div id="glow"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">dhairya<span>.</span>anand</a>
+    <ul class="menu" id="menu">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#demos">Try it</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button id="themeBtn" aria-label="Toggle theme">☾</button></li>
+    </ul>
+    <button id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow reveal"><i class="dot"></i> Mutual Funds &amp; Data Analytics</span>
+        <h1 class="reveal" style="--d:.1s">Hi, I'm <span class="grad">Dhairya Anand</span>.</h1>
+        <div class="typing reveal" style="--d:.2s">I work on <b id="typed"></b><span class="caret"></span></div>
+        <p class="lead reveal" style="--d:.3s">
+          BBA Analytics &amp; Big Data graduate and CFA Level I candidate. By day I support mutual fund
+          client operations at a brokerage; I also build Python, Power BI and forecasting projects that
+          turn financial data into decisions.
+        </p>
+        <div class="links reveal" style="--d:.4s">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="Dhairya-Anand-Resume.pdf" download>⬇ Resume</a>
+          <a class="btn" href="https://github.com/Dhairya2123" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/dhairya-anand-o20102003/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <aside class="hero-visual reveal" style="--d:.3s">
+        <span class="chip-float c1">SIP ✓</span>
+        <span class="chip-float c2">CFA L1</span>
+        <span class="chip-float c3">Python · Power BI</span>
+        <div class="hero-card" id="tilt">
+          <div class="who">
+            <div class="avatar">DA</div>
+            <div><h3>Dhairya Anand</h3><p>Mutual Fund CRM · DR Shares, Chandigarh</p></div>
+          </div>
+          <div class="spark">
+            <small><span>Illustrative growth</span><b>▲ steady</b></small>
+            <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="var(--accent)" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="area" fill="url(#ag)" d="M0 88 C30 78 50 90 80 68 S130 58 160 44 S210 52 240 28 S280 18 300 8 L300 100 L0 100 Z"/>
+              <path class="line" pathLength="1" d="M0 88 C30 78 50 90 80 68 S130 58 160 44 S210 52 240 28 S280 18 300 8"/>
+              <circle class="pt" cx="300" cy="8" r="4.5"/>
+            </svg>
+          </div>
+          <div class="stats">
+            <div class="stat"><b data-count="8.56" data-dec="2">0</b><span>CGPA</span></div>
+            <div class="stat"><b data-count="5">0</b><span>Projects</span></div>
+            <div class="stat"><b data-count="6">0</b><span>Credentials</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal"><small>Work</small><h2>Projects</h2><p>Tap any card for the details.</p></div>
+      <div class="filters reveal" id="filters">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="python">Python</button>
+        <button class="chip" data-f="bi">Power BI</button>
+        <button class="chip" data-f="ml">Forecasting</button>
+        <button class="chip" data-f="finance">Finance</button>
+      </div>
+      <div class="grid" id="grid">
+
+        <article class="card reveal" data-cat="python finance" data-id="risk">
+          <div class="icon">🎯</div>
+          <div class="meta">Self-initiated</div>
+          <h3>Smart Investor Risk Profile</h3>
+          <p>A Python tool that assesses an investor's risk tolerance, risk capacity and risk required, using a questionnaire that also captures lifestyle inputs.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Vectorization</span><span class="tag">Risk profiling</span></div>
+          <div class="more">Details <i>→</i></div>
+        </article>
+
+        <article class="card reveal" style="--d:.08s" data-cat="python finance" data-id="mf">
+          <div class="icon">📊</div>
+          <div class="meta">Portfolio project</div>
+          <h3>Mutual Fund Data Pipeline</h3>
+          <p>Pulls AMFI scheme data and mfapi.in NAV history into clean multi-sheet Excel workbooks, plus a PDF factsheet parser.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">AMFI</span><span class="tag">mfapi.in</span><span class="tag">Excel</span></div>
+          <div class="more">Details <i>→</i></div>
+        </article>
+
+        <article class="card reveal" style="--d:.16s" data-cat="ml python" data-id="ev">
+          <div class="icon">⚡</div>
+          <div class="meta">BBA Dissertation · UPES · 2025</div>
+          <h3>Optimizing EV Infrastructure in India</h3>
+          <p>Forecasting framework projecting public charging-station growth in India through 2030, translated into policy recommendations.</p>
+          <div class="tags"><span class="tag">LSTM</span><span class="tag">ARIMA</span><span class="tag">SARIMA</span><span class="tag">MS Project</span></div>
+          <div class="more">Details <i>→</i></div>
+        </article>
+
+        <article class="card reveal" style="--d:.24s" data-cat="ml python finance" data-id="stock">
+          <div class="icon">📈</div>
+          <div class="meta">Academic team project · 2025</div>
+          <h3>Stock Price Prediction Using ML</h3>
+          <p>Predictive models forecasting infrastructure-sector stock prices from historical data and market trends.</p>
+          <div class="tags"><span class="tag">ARIMA</span><span class="tag">SARIMA</span><span class="tag">LSTM</span></div>
+          <div class="more">Details <i>→</i></div>
+        </article>
+
+        <article class="card reveal" style="--d:.32s" data-cat="bi" data-id="ipl">
+          <div class="icon">🏏</div>
+          <div class="meta">Self-project · 2025</div>
+          <h3>IPL Data Analysis Dashboard</h3>
+          <p>Interactive Power BI dashboard with DAX measures and slicers exploring runs, wickets, match outcomes and player performance.</p>
+          <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Slicers</span></div>
+          <div class="more">Details <i>→</i></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="demos">
+    <div class="wrap">
+      <div class="sec-head reveal"><small>Try it</small><h2>Two small tools you can play with</h2><p>Both are simplified, educational demos inspired by my mutual fund and risk-profiling work.</p></div>
+      <div class="demos">
+
+        <div class="panel reveal">
+          <h3>SIP growth calculator</h3>
+          <p class="sub">See how a monthly SIP can compound over time.</p>
+          <div class="field"><label>Monthly SIP <b id="vSip">₹10,000</b></label><input type="range" id="sip" min="500" max="100000" step="500" value="10000"></div>
+          <div class="field"><label>Expected return (p.a.) <b id="vRet">12%</b></label><input type="range" id="ret" min="4" max="20" step="0.5" value="12"></div>
+          <div class="field"><label>Duration <b id="vYrs">15 years</b></label><input type="range" id="yrs" min="1" max="35" step="1" value="15"></div>
+          <div class="out">
+            <div><small>Invested</small><b id="oInv">–</b></div>
+            <div><small>Gains</small><b id="oGain">–</b></div>
+            <div class="big"><small>Future value</small><b id="oFv">–</b></div>
+          </div>
+          <div class="chart" id="chart">
+            <svg viewBox="0 0 560 240" id="svg" role="img" aria-label="SIP growth chart"></svg>
+            <div class="tip" id="tip"></div>
+          </div>
+          <div class="legend"><span><i style="background:var(--accent2)"></i>Invested</span><span><i style="background:var(--accent)"></i>Value</span></div>
+          <p class="note">Illustration only. Assumes a constant annual return compounded monthly. Actual mutual fund returns vary and are not guaranteed; this is not investment advice.</p>
+        </div>
+
+        <div class="panel reveal" style="--d:.1s">
+          <h3>Risk profile mini-quiz</h3>
+          <p class="sub">A simplified take on separating risk tolerance, capacity and required risk.</p>
+          <div id="quiz"></div>
+          <p class="note">Educational demo only, much simpler than a real suitability assessment. Not investment advice.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal"><small>Journey</small><h2>Experience</h2></div>
+      <div class="timeline">
+        <div class="job reveal">
+          <div class="when">Feb 2026 – Present</div>
+          <h3>Mutual Fund CRM</h3>
+          <div class="org">DR Shares and Stock Brokers Pvt Ltd · Chandigarh</div>
+          <ul>
+            <li>Support mutual fund client servicing and transaction operations: individual and non-individual KYC, client onboarding, SIP/STP registrations, switches, redemptions and lump-sum transactions.</li>
+            <li>Maintain client and investment records, follow up on transaction requirements, and help resolve operational queries and documentation discrepancies.</li>
+            <li>Support portfolio review meetings by organizing client investment information and discussing portfolio-related queries.</li>
+            <li>Work with mutual fund product and investment information to support client requirements and goal-based SIP discussions.</li>
+          </ul>
+        </div>
+        <div class="job reveal" style="--d:.1s">
+          <div class="when">May 2024 – Jul 2024</div>
+          <h3>Management Trainee</h3>
+          <div class="org">Knowledge Squard · Noida</div>
+          <ul>
+            <li>Analyzed sales and finance performance data in Excel with cross-functional stakeholders, identifying trends to support business decisions.</li>
+            <li>Prepared recurring MIS reports and performance dashboards to improve management visibility into sales performance.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><small>Toolkit</small><h2>Skills</h2></div>
+      <div class="tabs reveal" id="tabs">
+        <button class="tab on" data-t="ops">Mutual Fund Ops</button>
+        <button class="tab" data-t="rep">Reporting &amp; Analytics</button>
+        <button class="tab" data-t="tech">Technical</button>
+        <button class="tab" data-t="fin">Finance</button>
+      </div>
+      <div class="tabpane reveal" id="pane"></div>
+    </div>
+  </section>
+
+  <section id="credentials">
+    <div class="wrap">
+      <div class="sec-head reveal"><small>Learning</small><h2>Education &amp; Certifications</h2></div>
+      <div class="edu" style="margin-bottom:20px">
+        <div class="cert reveal"><div class="yr">08/2022 – 07/2025</div><h3>BBA, Analytics and Big Data</h3><p>UPES, Dehradun · CGPA 8.56 / 10</p></div>
+        <div class="cert reveal" style="--d:.1s"><div class="yr">IN PROGRESS</div><h3>CFA Program, Level I candidate</h3><p>CFA Institute</p></div>
+      </div>
+      <div class="certs">
+        <div class="cert reveal"><div class="yr">2024</div><h3>IBM Data Science Professional Certificate</h3><p>Coursera</p></div>
+        <div class="cert reveal" style="--d:.08s"><div class="yr">2024</div><h3>Advanced Certificate in Financial Accounting and Analysis</h3><p>London School of Business and Finance</p></div>
+        <div class="cert reveal" style="--d:.16s"><div class="yr">2023</div><h3>Data Science Certification</h3><p>Verzeo</p></div>
+        <div class="cert reveal" style="--d:.24s"><div class="yr">FORAGE</div><h3>Virtual Internships</h3><p>Data Analytics &amp; Visualization (Accenture) · Data Analytics (Quantum) · Investment Banking (J.P. Morgan)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <small style="color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem">Contact</small>
+        <h2>Let's talk</h2>
+        <p>I'm looking for roles in wealth management operations, fund operations and finance analytics. Email is the best way to reach me.</p>
+        <div class="links">
+          <a class="btn primary" href="mailto:dhairyaanand.fb22@gmail.com">✉ Email me</a>
+          <button class="btn" id="copyMail">Copy email</button>
+          <a class="btn" href="Dhairya-Anand-Resume.pdf" download>⬇ Resume</a>
+          <a class="btn" href="https://www.linkedin.com/in/dhairya-anand-o20102003/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/Dhairya2123" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Dhairya Anand · Based in Punjab, India</footer>
+
+<div id="modal" aria-hidden="true"><div class="sheet" id="sheet"></div></div>
+<button id="toTop" aria-label="Back to top">↑</button>
+<div id="toast">Email copied</div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* theme */
+  var root = document.documentElement, themeBtn = $('#themeBtn');
+  if (window.matchMedia('(prefers-color-scheme: light)').matches) root.setAttribute('data-theme', 'light');
+  function syncIcon() { themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '☾' : '☀'; }
+  syncIcon();
+  themeBtn.onclick = function () {
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    syncIcon();
+  };
+
+  /* mobile menu */
+  $('#burger').onclick = function () { $('#menu').classList.toggle('open'); };
+  $$('#menu a').forEach(function (a) { a.onclick = function () { $('#menu').classList.remove('open'); }; });
+
+  /* typing */
+  var words = ['mutual fund operations that run smoothly.', 'dashboards that tell a story.', 'forecasting models in Python.', 'smarter risk profiles for investors.'];
+  var typed = $('#typed'), wi = 0, ci = 0, del = false;
+  function type() {
+    var w = words[wi];
+    typed.textContent = w.slice(0, ci);
+    if (!del && ci === w.length) { del = true; return setTimeout(type, 1700); }
+    if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; }
+    ci += del ? -1 : 1;
+    setTimeout(type, del ? 26 : 62);
+  }
+  if (reduce) typed.textContent = words[0]; else type();
+
+  /* marquee */
+  var items = ['Mutual Funds', 'SIP / STP', 'KYC & Onboarding', 'Python', 'Power BI', 'Advanced Excel', 'SQL', 'DAX', 'MIS Reporting', 'Forecasting', 'NAV Data', 'Portfolio Review', 'CFA Level I'];
+  $('#track').innerHTML = items.concat(items).map(function (t) { return '<span>' + t + '</span>'; }).join('');
+
+  /* reveal */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  $$('.reveal').forEach(function (el) { io.observe(el); });
+
+  /* counters */
+  function count(el) {
+    var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10), start = null;
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min((t - start) / 1400, 1), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    reduce ? (el.textContent = target.toFixed(dec)) : requestAnimationFrame(step);
+  }
+  var cio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { count(e.target); cio.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  $$('[data-count]').forEach(function (el) { cio.observe(el); });
+
+  /* scroll progress, back-to-top, active nav */
+  var sections = $$('main section'), links = $$('.menu a[href^="#"]');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    $('#progress').style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    $('#toTop').classList.toggle('show', h.scrollTop > 600);
+    var cur = '';
+    sections.forEach(function (s) { if (s.getBoundingClientRect().top < 160) cur = s.id; });
+    links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  $('#toTop').onclick = function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
+
+  /* cursor glow + card spotlight */
+  var glow = $('#glow');
+  window.addEventListener('mousemove', function (e) { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+  $$('.card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* hero card tilt */
+  var tilt = $('#tilt');
+  if (!reduce && window.matchMedia('(hover: hover)').matches) {
+    tilt.addEventListener('mousemove', function (e) {
+      var r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      tilt.style.transform = 'perspective(800px) rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 12) + 'deg)';
+    });
+    tilt.addEventListener('mouseleave', function () { tilt.style.transform = ''; });
+  }
+
+  /* project filters */
+  $$('#filters .chip').forEach(function (chip) {
+    chip.onclick = function () {
+      $$('#filters .chip').forEach(function (c) { c.classList.remove('on'); });
+      chip.classList.add('on');
+      var f = chip.dataset.f;
+      $$('.card').forEach(function (card) {
+        var show = f === 'all' || card.dataset.cat.split(' ').indexOf(f) > -1;
+        if (show) {
+          card.classList.remove('gone');
+          void card.offsetWidth;
+          card.classList.remove('fade');
+        } else {
+          card.classList.add('fade');
+          setTimeout(function () { if (card.classList.contains('fade')) card.classList.add('gone'); }, 300);
+        }
+      });
+    };
+  });
+
+  /* project modal */
+  var gh = 'https://github.com/Dhairya2123';
+  var info = {
+    risk: { t: 'Smart Investor Risk Profile', m: 'Self-initiated project · Python',
+      b: ['Python-based investor risk-profiling tool that supports assessment of risk tolerance, risk capacity and risk required.',
+          'Questionnaire also captures lifestyle-related inputs, giving a broader view of an investor\'s financial circumstances and suitability.',
+          'Uses vectorization to convert questionnaire responses into scores, supporting a structured risk-profile assessment and an investment-suitability discussion.'],
+      s: 'Python, vectorization' },
+    mf: { t: 'Mutual Fund Data Pipeline', m: 'Portfolio project · Python',
+      b: ['AMFI master scheme downloader (amfi_master.py).', 'Per-scheme NAV fetcher using mfapi.in (mfapi_client.py).',
+          'Orchestrator that runs as a CLI or in a notebook (pipeline.py), exporting multi-sheet Excel workbooks.', 'PDF factsheet parser built with pdfplumber.'],
+      s: 'Python, pandas, pdfplumber, Excel, Jupyter' },
+    ev: { t: 'Optimizing Electric Vehicle Infrastructure in India', m: 'BBA Dissertation · UPES · 2025',
+      b: ['Built a forecasting framework using LSTM, ARIMA and SARIMA models in Python to project public charging-station growth in India through 2030.',
+          'Cleaned and analyzed state-wise EV sales and charging-infrastructure data, translating model outputs into policy recommendations.',
+          'Managed the multi-phase research project and tracked timelines and deliverables in MS Project.'],
+      s: 'Python, LSTM, ARIMA, SARIMA, MS Project' },
+    stock: { t: 'Stock Price Prediction Using Machine Learning', m: 'Academic team project · 2025',
+      b: ['Built predictive models using ARIMA, SARIMA, LSTM and other machine-learning techniques.', 'Forecast infrastructure-sector stock prices using historical data and market trends.'],
+      s: 'Python, ARIMA, SARIMA, LSTM, machine learning' },
+    ipl: { t: 'Power BI Dashboard: Indian Premier League Data Analysis', m: 'Self-project · 2025',
+      b: ['Designed an interactive dashboard with DAX measures and slicers.', 'Explores runs, wickets, match outcomes and player performance by team and season.'],
+      s: 'Power BI, DAX' }
+  };
+  var modal = $('#modal'), sheet = $('#sheet');
+  function openModal(id) {
+    var p = info[id];
+    sheet.innerHTML = '<button class="x" aria-label="Close">✕</button><h3>' + p.t + '</h3><p style="margin:0;color:var(--gold);font-weight:600;font-size:.85rem">' + p.m + '</p>' +
+      '<h4>What I did</h4><ul>' + p.b.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '<h4>Tools</h4><p>' + p.s + '</p><div class="links" style="margin-top:22px"><a class="btn primary small" href="' + gh + '" target="_blank" rel="noopener">View on GitHub</a></div>';
+    modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    $('.x', sheet).onclick = closeModal;
+  }
+  function closeModal() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+  $$('.card').forEach(function (c) { c.onclick = function () { openModal(c.dataset.id); }; });
+  modal.onclick = function (e) { if (e.target === modal) closeModal(); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  /* skills tabs */
+  var skills = {
+    ops: ['Individual & non-individual KYC', 'Client onboarding support', 'SIP / STP registration', 'Switches', 'Redemptions', 'Lump-sum transactions', 'Client record maintenance'],
+    rep: ['MIS reporting', 'Advanced Excel', 'Power BI', 'DAX', 'Tableau', 'Data validation', 'Data cleaning', 'Performance dashboards'],
+    tech: ['Python (Pandas, NumPy)', 'SQL', 'R Programming'],
+    fin: ['Mutual fund products & NAV data', 'Goal-based SIP planning', 'Portfolio review support', 'Financial statement analysis', 'Equity valuation basics', 'Fixed income analysis']
+  };
+  var pane = $('#pane');
+  function showTab(k) {
+    pane.innerHTML = '<div class="pills">' + skills[k].map(function (s, i) {
+      return '<span class="pill" style="animation-delay:' + (i * 0.06) + 's">' + s + '</span>';
+    }).join('') + '</div>';
+  }
+  showTab('ops');
+  $$('#tabs .tab').forEach(function (t) {
+    t.onclick = function () { $$('#tabs .tab').forEach(function (x) { x.classList.remove('on'); }); t.classList.add('on'); showTab(t.dataset.t); };
+  });
+
+  /* ---------- SIP calculator ---------- */
+  var inr = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
+  function compact(n) {
+    if (n >= 1e7) return '₹' + (n / 1e7).toFixed(2) + ' Cr';
+    if (n >= 1e5) return '₹' + (n / 1e5).toFixed(2) + ' L';
+    return inr(n);
+  }
+  var sipEl = $('#sip'), retEl = $('#ret'), yrsEl = $('#yrs'), series = [];
+  var shown = { inv: 0, gain: 0, fv: 0 }, raf;
+  function calc() {
+    var P = +sipEl.value, r = +retEl.value, Y = +yrsEl.value, i = r / 1200;
+    $('#vSip').textContent = inr(P); $('#vRet').textContent = r + '%'; $('#vYrs').textContent = Y + (Y === 1 ? ' year' : ' years');
+    series = [{ y: 0, inv: 0, fv: 0 }];
+    for (var y = 1; y <= Y; y++) {
+      var n = y * 12, fv = i === 0 ? P * n : P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+      series.push({ y: y, inv: P * n, fv: fv });
+    }
+    var last = series[series.length - 1];
+    tween({ inv: last.inv, gain: last.fv - last.inv, fv: last.fv });
+    draw();
+  }
+  function tween(to) {
+    cancelAnimationFrame(raf);
+    var from = { inv: shown.inv, gain: shown.gain, fv: shown.fv }, t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = reduce ? 1 : Math.min((t - t0) / 500, 1), e = 1 - Math.pow(1 - p, 3);
+      ['inv', 'gain', 'fv'].forEach(function (k) { shown[k] = from[k] + (to[k] - from[k]) * e; });
+      $('#oInv').textContent = compact(shown.inv); $('#oGain').textContent = compact(shown.gain); $('#oFv').textContent = compact(shown.fv);
+      if (p < 1) raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+  }
+  var W = 560, H = 240, pad = { l: 8, r: 8, t: 12, b: 22 };
+  function px(y) { var Y = series.length - 1; return pad.l + (Y ? y / Y : 0) * (W - pad.l - pad.r); }
+  function py(v, max) { return H - pad.b - (max ? v / max : 0) * (H - pad.t - pad.b); }
+  function draw() {
+    var max = series[series.length - 1].fv || 1, g = '', lineFv = '', lineInv = '', i;
+    for (i = 1; i <= 3; i++) {
+      var gy = H - pad.b - (i / 3) * (H - pad.t - pad.b);
+      g += '<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + gy + '" y2="' + gy + '" stroke="var(--line)" stroke-dasharray="3 5"/>';
+    }
+    series.forEach(function (s, k) {
+      lineFv += (k ? 'L' : 'M') + px(s.y).toFixed(1) + ' ' + py(s.fv, max).toFixed(1) + ' ';
+      lineInv += (k ? 'L' : 'M') + px(s.y).toFixed(1) + ' ' + py(s.inv, max).toFixed(1) + ' ';
+    });
+    var base = H - pad.b, area = lineFv + 'L' + px(series.length - 1).toFixed(1) + ' ' + base + ' L' + px(0).toFixed(1) + ' ' + base + ' Z';
+    $('#svg').innerHTML =
+      '<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".4"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>' +
+      g + '<path d="' + area + '" fill="url(#sg)"/><path d="' + lineInv + '" fill="none" stroke="var(--accent2)" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="' + lineFv + '" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<line id="hl" y1="' + pad.t + '" y2="' + base + '" stroke="var(--muted)" stroke-dasharray="3 4" opacity="0"/>' +
+      '<circle id="hd" r="5" fill="var(--accent)" stroke="var(--bg2)" stroke-width="2" opacity="0"/>' +
+      '<text x="' + pad.l + '" y="' + (H - 6) + '" fill="var(--muted)" font-size="11">Year 0</text>' +
+      '<text x="' + (W - pad.r) + '" y="' + (H - 6) + '" fill="var(--muted)" font-size="11" text-anchor="end">Year ' + (series.length - 1) + '</text>';
+  }
+  var chart = $('#chart'), tip = $('#tip');
+  function hover(clientX) {
+    var svg = $('#svg'), r = svg.getBoundingClientRect(), Y = series.length - 1;
+    var rel = (clientX - r.left) / r.width * W, y = Math.round(((rel - pad.l) / (W - pad.l - pad.r)) * Y);
+    y = Math.max(0, Math.min(Y, y));
+    var s = series[y], max = series[Y].fv || 1, x = px(y), cy = py(s.fv, max);
+    var hl = $('#hl'), hd = $('#hd');
+    hl.setAttribute('x1', x); hl.setAttribute('x2', x); hl.setAttribute('opacity', 1);
+    hd.setAttribute('cx', x); hd.setAttribute('cy', cy); hd.setAttribute('opacity', 1);
+    tip.innerHTML = '<b>Year ' + y + '</b><br>Invested ' + compact(s.inv) + '<br>Value ' + compact(s.fv);
+    tip.style.left = Math.max(60, Math.min(r.width - 60, x / W * r.width)) + 'px'; tip.style.opacity = 1;
+  }
+  chart.addEventListener('mousemove', function (e) { hover(e.clientX); });
+  chart.addEventListener('touchmove', function (e) { hover(e.touches[0].clientX); }, { passive: true });
+  chart.addEventListener('mouseleave', function () { tip.style.opacity = 0; var hl = $('#hl'), hd = $('#hd'); if (hl) { hl.setAttribute('opacity', 0); hd.setAttribute('opacity', 0); } });
+  [sipEl, retEl, yrsEl].forEach(function (el) { el.addEventListener('input', calc); });
+  calc();
+
+  /* ---------- Risk quiz ---------- */
+  var Q = [
+    { k: 'cap', q: 'How long can you stay invested before you need this money?', o: ['Under 3 years', '3 to 5 years', '5 to 10 years', 'More than 10 years'] },
+    { k: 'tol', q: 'Your portfolio falls 20% in a month. What do you do?', o: ['Sell everything', 'Sell some to limit losses', 'Hold and wait', 'Invest more while prices are low'] },
+    { k: 'cap', q: 'How stable is your income, and do you have an emergency fund?', o: ['Irregular, no emergency fund', 'Fairly stable, small buffer', 'Stable, 3 to 6 months saved', 'Very stable, 6+ months saved'] },
+    { k: 'tol', q: 'How familiar are you with market-linked investments?', o: ['Not at all', 'Know the basics', 'Invested for a few years', 'Comfortable with most products'] },
+    { k: 'req', q: 'What does your goal need from your investments?', o: ['Protect what I have', 'Slightly beat inflation', 'Steady long-term growth', 'Maximum growth to hit a big target'] }
+  ];
+  var quiz = $('#quiz'), qi = 0, ans = [];
+  function label(v) { return v < 1.8 ? 'Conservative' : v < 2.6 ? 'Moderate' : v < 3.4 ? 'Growth-oriented' : 'Aggressive'; }
+  function avg(k) { var a = ans.filter(function (x) { return x.k === k; }); return a.reduce(function (s, x) { return s + x.v; }, 0) / a.length; }
+  function renderQ() {
+    var q = Q[qi];
+    quiz.innerHTML = '<div class="qbar"><i style="width:' + (qi / Q.length * 100) + '%"></i></div>' +
+      '<div class="qfade"><div class="qstep">Question ' + (qi + 1) + ' of ' + Q.length + '</div><div class="qtext">' + q.q + '</div><div class="opts">' +
+      q.o.map(function (t, i) { return '<button class="opt" data-v="' + (i + 1) + '">' + t + '</button>'; }).join('') + '</div></div>';
+    $$('.opt', quiz).forEach(function (b) {
+      b.onclick = function () { ans.push({ k: q.k, v: +b.dataset.v }); qi++; qi < Q.length ? renderQ() : renderResult(); };
+    });
+    requestAnimationFrame(function () { var bar = $('.qbar i', quiz); if (bar) bar.style.width = (qi / Q.length * 100) + '%'; });
+  }
+  function meter(name, v, cls) {
+    return '<div class="meter ' + (cls || '') + '"><label><span>' + name + '</span><span>' + label(v) + '</span></label><div class="bar"><i data-w="' + (v / 4 * 100) + '"></i></div></div>';
+  }
+  function renderResult() {
+    var tol = avg('tol'), cap = avg('cap'), req = avg('req'), able = Math.min(tol, cap), note;
+    if (req > able + 0.6) note = 'Your goal asks for more risk than your tolerance and capacity support. A longer horizon, a higher savings rate or a more modest target could close the gap.';
+    else if (tol > cap + 0.6) note = 'You are comfortable with risk, but your financial situation has less room to absorb losses. Capacity is the safer limit.';
+    else if (cap > tol + 0.6) note = 'Your finances could absorb more risk than you feel comfortable taking. Your comfort level is the limit that matters here.';
+    else note = 'Your tolerance, capacity and goal are reasonably well aligned.';
+    quiz.innerHTML = '<div class="qbar"><i style="width:100%"></i></div><div class="qfade"><div class="qstep">Your simplified profile</div><div class="res-label grad">' + label(able) + '</div>' +
+      meter('Risk tolerance (willingness)', tol) + meter('Risk capacity (ability)', cap) + meter('Risk required (by your goal)', req, 'req') +
+      '<p class="res-note">' + note + '</p><button class="btn small" id="retake">↻ Retake</button></div>';
+    requestAnimationFrame(function () { setTimeout(function () { $$('.bar i[data-w]', quiz).forEach(function (b) { b.style.width = b.dataset.w + '%'; }); }, 60); });
+    $('#retake').onclick = function () { qi = 0; ans = []; renderQ(); };
+  }
+  renderQ();
+
+  /* copy email */
+  $('#copyMail').onclick = function () {
+    var mail = 'dhairyaanand.fb22@gmail.com', t = $('#toast');
+    function ok() { t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 1800); }
+    if (navigator.clipboard) navigator.clipboard.writeText(mail).then(ok, ok); else ok();
+  };
+
+  $('#yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
