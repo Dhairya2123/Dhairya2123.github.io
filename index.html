@@ -93,8 +93,8 @@
   h1 { font-size: clamp(2.4rem, 6.4vw, 4.1rem); line-height: 1.05; margin: 0 0 16px; letter-spacing: -.035em; }
   .grad { background: linear-gradient(100deg, var(--accent), var(--accent2) 60%, var(--gold)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
   @keyframes shine { to { background-position: 200% center; } }
-  .typing { font-size: 1.25rem; color: var(--muted); min-height: 1.9em; margin-bottom: 14px; }
-  .typing b { color: var(--text); font-weight: 600; }
+  .typing { font-size: clamp(1.25rem, 3vw, 1.6rem); color: var(--text); min-height: 1.9em; margin-bottom: 14px; font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 600; }
+  .typing b { background: linear-gradient(100deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 700; }
   .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); margin-left: 3px; vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
   .lead { color: var(--muted); max-width: 560px; margin: 0 0 30px; font-size: 1.04rem; }
@@ -112,15 +112,16 @@
   @keyframes bob { 0%,100% { transform: translateY(0) rotate(0);} 50% { transform: translateY(-5px) rotate(-3deg);} }
   .who h3 { margin: 0; font-size: 1.15rem; }
   .who p { margin: 0; color: var(--muted); font-size: .88rem; }
-  .spark { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 8px; margin-bottom: 14px; }
-  .spark small { display: flex; justify-content: space-between; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
-  .spark small b { color: var(--accent); }
-  .spark svg { width: 100%; height: 96px; display: block; margin-top: 6px; }
-  .spark .line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s .5s ease forwards; }
-  .spark .area { opacity: 0; animation: fadein 1.2s 2s ease forwards; }
-  .spark .pt { fill: var(--accent); opacity: 0; animation: fadein .4s 3s forwards; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  @keyframes fadein { to { opacity: 1; } }
+  .snap { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 4px 16px; margin-bottom: 14px; }
+  .snap-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); opacity: 0; transform: translateX(14px); animation: rowin .6s ease forwards; }
+  .snap-row:last-child { border-bottom: 0; }
+  .snap-row:nth-child(1) { animation-delay: .5s; }
+  .snap-row:nth-child(2) { animation-delay: .7s; }
+  .snap-row:nth-child(3) { animation-delay: .9s; }
+  .snap-ic { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); font-size: 1.05rem; }
+  .snap-row small { display: block; color: var(--muted); font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; line-height: 1.2; }
+  .snap-row b { display: block; font-size: .92rem; font-weight: 600; line-height: 1.3; }
+  @keyframes rowin { to { opacity: 1; transform: none; } }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .stat { text-align: center; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 4px; transition: transform .3s, border-color .3s; }
   .stat:hover { transform: translateY(-4px); border-color: var(--accent); }
@@ -130,7 +131,12 @@
   .chip-float.c1 { top: -14px; right: 18px; color: var(--accent); }
   .chip-float.c2 { bottom: 60px; left: -22px; color: var(--gold); animation-delay: -2s; }
   .chip-float.c3 { bottom: -14px; right: 34px; color: var(--accent2); animation-delay: -4s; }
-  @media (max-width: 480px) { .chip-float.c2 { left: -6px; } }
+  @media (max-width: 600px) { .chip-float.c2 { display: none; } }
+
+  /* profile photo (falls back to initials when images/profile.jpg is missing) */
+  .photo { position: relative; overflow: hidden; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo.big { width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 20px; display: grid; place-items: center; font-family: "Space Grotesk", sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--on-accent); background: linear-gradient(135deg, var(--accent), var(--accent2)); border: 3px solid var(--bg2); box-shadow: 0 0 0 2px var(--accent), 0 14px 34px var(--glow); }
 
   /* marquee */
   .marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 15px 0; background: var(--surface); position: relative; z-index: 2; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -176,6 +182,12 @@
   .more { margin-top: 16px; font-size: .88rem; font-weight: 700; color: var(--accent); }
   .more i { display: inline-block; font-style: normal; transition: transform .25s; }
   .card:hover .more i { transform: translateX(6px); }
+
+  /* project screenshots (hidden automatically when the image file is missing) */
+  .shot { margin: -26px -26px 20px; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg2); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .6s ease; }
+  .card:hover .shot img { transform: scale(1.06); }
+  .mshot { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); margin: 16px 0 0; }
 
   /* modal */
   #modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgba(3,6,10,.68); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .3s; }
@@ -257,6 +269,15 @@
   .pill:hover { transform: translateY(-3px); border-color: var(--accent); }
   @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.9);} to { opacity: 1; transform: none;} }
 
+  /* skill levels */
+  .pill { display: inline-flex; align-items: center; gap: 12px; }
+  .lv { display: inline-flex; gap: 3px; }
+  .lv i { width: 16px; height: 5px; border-radius: 3px; background: var(--line); }
+  .lv i.on { background: linear-gradient(90deg, var(--accent), var(--accent2)); transform-origin: left; animation: barin .7s .3s both; }
+  @keyframes barin { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .lv-key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; color: var(--muted); font-size: .82rem; }
+  .lv-key .lv i.on { animation: none; }
+
   /* certs */
   .certs { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-bottom: 20px; }
   .cert { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; transition: transform .3s, border-color .3s; position: relative; overflow: hidden; }
@@ -285,7 +306,7 @@
     *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; }
-    .spark .line { stroke-dashoffset: 0; } .spark .area, .spark .pt { opacity: 1; }
+    .snap-row { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -316,7 +337,7 @@
       <div>
         <span class="eyebrow reveal"><i class="dot"></i> Mutual Funds &amp; Data Analytics</span>
         <h1 class="reveal" style="--d:.1s">Hi, I'm <span class="grad">Dhairya Anand</span>.</h1>
-        <div class="typing reveal" style="--d:.2s">I work on <b id="typed"></b><span class="caret"></span></div>
+        <div class="typing reveal" style="--d:.2s"><b id="typed"></b><span class="caret"></span></div>
         <p class="lead reveal" style="--d:.3s">
           BBA Analytics &amp; Big Data graduate and CFA Level I candidate. By day I support mutual fund
           client operations at a brokerage; I also build Python, Power BI and forecasting projects that
@@ -336,27 +357,18 @@
         <span class="chip-float c3">Python · Power BI</span>
         <div class="hero-card" id="tilt">
           <div class="who">
-            <div class="avatar">DA</div>
-            <div><h3>Dhairya Anand</h3><p>Mutual Fund CRM · DR Shares, Chandigarh</p></div>
+            <div class="avatar photo"><span>DA</span><img src="images/profile.jpg" alt="Dhairya Anand" onerror="this.remove()"></div>
+            <div><h3>Dhairya Anand</h3><p>Finance &amp; Data Analytics</p></div>
           </div>
-          <div class="spark">
-            <small><span>Illustrative growth</span><b>▲ steady</b></small>
-            <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="var(--accent)" stop-opacity=".35"/>
-                  <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <path class="area" fill="url(#ag)" d="M0 88 C30 78 50 90 80 68 S130 58 160 44 S210 52 240 28 S280 18 300 8 L300 100 L0 100 Z"/>
-              <path class="line" pathLength="1" d="M0 88 C30 78 50 90 80 68 S130 58 160 44 S210 52 240 28 S280 18 300 8"/>
-              <circle class="pt" cx="300" cy="8" r="4.5"/>
-            </svg>
+          <div class="snap">
+            <div class="snap-row"><span class="snap-ic">💼</span><div><small>Currently</small><b>Mutual Fund CRM · DR Shares, Chandigarh</b></div></div>
+            <div class="snap-row"><span class="snap-ic">🎓</span><div><small>Education</small><b>BBA Analytics &amp; Big Data · UPES Dehradun</b></div></div>
+            <div class="snap-row"><span class="snap-ic">🏅</span><div><small>Credential</small><b>CFA Level I candidate</b></div></div>
           </div>
           <div class="stats">
-            <div class="stat"><b data-count="8.56" data-dec="2">0</b><span>CGPA</span></div>
-            <div class="stat"><b data-count="4">0</b><span>Projects</span></div>
-            <div class="stat"><b data-count="6">0</b><span>Credentials</span></div>
+            <div class="stat"><b data-count="8.56" data-dec="2">8.56</b><span>CGPA</span></div>
+            <div class="stat"><b data-count="4">4</b><span>Projects</span></div>
+            <div class="stat"><b data-count="6">6</b><span>Credentials</span></div>
           </div>
         </div>
       </aside>
@@ -378,8 +390,9 @@
       <div class="grid" id="grid">
 
         <article class="card reveal" data-cat="python finance" data-id="risk">
+          <div class="shot"><img src="images/risk-profile.png" alt="Smart Investor Risk Profile screenshot" loading="lazy" onerror="this.parentNode.remove()"></div>
           <div class="icon">🎯</div>
-          <div class="meta">Self-initiated</div>
+          <div class="meta">Self-initiated · Live app</div>
           <h3>Smart Investor Risk Profile</h3>
           <p>A Python tool that assesses an investor's risk tolerance, risk capacity and risk required, using a questionnaire that also captures lifestyle inputs.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">Vectorization</span><span class="tag">Risk profiling</span></div>
@@ -387,6 +400,7 @@
         </article>
 
         <article class="card reveal" style="--d:.16s" data-cat="ml python" data-id="ev">
+          <div class="shot"><img src="images/ev-forecast.png" alt="EV infrastructure forecasting screenshot" loading="lazy" onerror="this.parentNode.remove()"></div>
           <div class="icon">⚡</div>
           <div class="meta">BBA Dissertation · UPES · 2025</div>
           <h3>Optimizing EV Infrastructure in India</h3>
@@ -396,6 +410,7 @@
         </article>
 
         <article class="card reveal" style="--d:.24s" data-cat="ml python finance" data-id="stock">
+          <div class="shot"><img src="images/stock-prediction.png" alt="Stock price prediction screenshot" loading="lazy" onerror="this.parentNode.remove()"></div>
           <div class="icon">📈</div>
           <div class="meta">Academic team project · 2025</div>
           <h3>Stock Price Prediction Using ML</h3>
@@ -405,6 +420,7 @@
         </article>
 
         <article class="card reveal" style="--d:.32s" data-cat="bi" data-id="ipl">
+          <div class="shot"><img src="images/ipl-dashboard.png" alt="IPL dashboard screenshot" loading="lazy" onerror="this.parentNode.remove()"></div>
           <div class="icon">🏏</div>
           <div class="meta">Self-project · 2025</div>
           <h3>IPL Data Analysis Dashboard</h3>
@@ -446,6 +462,7 @@
           <p class="sub">A simplified take on separating risk tolerance, capacity and required risk.</p>
           <div id="quiz"></div>
           <p class="note">Educational demo only, much simpler than a real suitability assessment. Not investment advice.</p>
+          <p class="note" style="margin-top:14px"><a class="btn small" href="https://smart-investor-risk-profile-zvgzrcklyukz5jaoqrtivz.streamlit.app/" target="_blank" rel="noopener">▶ Try my full Smart Investor Risk Profile app</a></p>
         </div>
 
       </div>
@@ -490,6 +507,11 @@
         <button class="tab" data-t="fin">Finance</button>
       </div>
       <div class="tabpane reveal" id="pane"></div>
+      <div class="lv-key reveal">
+        <span class="lv"><i class="on"></i><i></i><i></i></span> Foundational
+        <span class="lv"><i class="on"></i><i class="on"></i><i></i></span> Working
+        <span class="lv"><i class="on"></i><i class="on"></i><i class="on"></i></span> Strong
+      </div>
     </div>
   </section>
 
@@ -512,9 +534,10 @@
   <section id="contact">
     <div class="wrap">
       <div class="contact-box reveal">
+        <div class="photo big"><span>DA</span><img src="images/profile.jpg" alt="Dhairya Anand" onerror="this.remove()"></div>
         <small style="color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem">Contact</small>
         <h2>Let's talk</h2>
-        <p>I'm looking for roles in wealth management operations, fund operations and finance analytics. Email is the best way to reach me.</p>
+        <p>I'm interested in wealth management operations, fund operations and finance analytics, and always happy to connect. Email is the best way to reach me.</p>
         <div class="links">
           <a class="btn primary" href="mailto:dhairyaanand.fb22@gmail.com">✉ Email me</a>
           <button class="btn" id="copyMail">Copy email</button>
@@ -554,7 +577,7 @@
   $$('#menu a').forEach(function (a) { a.onclick = function () { $('#menu').classList.remove('open'); }; });
 
   /* typing */
-  var words = ['mutual fund operations that run smoothly.', 'dashboards that tell a story.', 'forecasting models in Python.', 'smarter risk profiles for investors.'];
+  var words = ['Mutual Fund CRM Professional', 'Finance & Data Analytics Professional', 'CFA Level I Candidate', 'BBA Analytics & Big Data Graduate'];
   var typed = $('#typed'), wi = 0, ci = 0, del = false;
   function type() {
     var w = words[wi];
@@ -575,17 +598,26 @@
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.1 });
   $$('.reveal').forEach(function (el) { io.observe(el); });
+  setTimeout(function () {
+    $$('.reveal:not(.in)').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
+    });
+  }, 2500);
 
   /* counters */
   function count(el) {
-    var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10), start = null;
+    var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10), start = null, fin = target.toFixed(dec);
+    if (reduce) { el.textContent = fin; return; }
+    el.textContent = (0).toFixed(dec);
+    setTimeout(function () { el.textContent = fin; }, 1700);
     function step(t) {
       if (!start) start = t;
       var p = Math.min((t - start) / 1400, 1), eased = 1 - Math.pow(1 - p, 3);
       el.textContent = (target * eased).toFixed(dec);
       if (p < 1) requestAnimationFrame(step);
     }
-    reduce ? (el.textContent = target.toFixed(dec)) : requestAnimationFrame(step);
+    requestAnimationFrame(step);
   }
   var cio = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { count(e.target); cio.unobserve(e.target); } });
@@ -653,7 +685,8 @@
       b: ['Python-based investor risk-profiling tool that supports assessment of risk tolerance, risk capacity and risk required.',
           'Questionnaire also captures lifestyle-related inputs, giving a broader view of an investor\'s financial circumstances and suitability.',
           'Uses vectorization to convert questionnaire responses into scores, supporting a structured risk-profile assessment and an investment-suitability discussion.'],
-      s: 'Python, vectorization' },
+      s: 'Python, vectorization, Streamlit',
+      live: 'https://smart-investor-risk-profile-zvgzrcklyukz5jaoqrtivz.streamlit.app/' },
     ev: { t: 'Optimizing Electric Vehicle Infrastructure in India', m: 'BBA Dissertation · UPES · 2025',
       b: ['Built a forecasting framework using LSTM, ARIMA and SARIMA models in Python to project public charging-station growth in India through 2030.',
           'Cleaned and analyzed state-wise EV sales and charging-infrastructure data, translating model outputs into policy recommendations.',
@@ -666,12 +699,17 @@
       b: ['Designed an interactive dashboard with DAX measures and slicers.', 'Explores runs, wickets, match outcomes and player performance by team and season.'],
       s: 'Power BI, DAX' }
   };
+  info.risk.img = 'images/risk-profile.png'; info.ev.img = 'images/ev-forecast.png';
+  info.stock.img = 'images/stock-prediction.png'; info.ipl.img = 'images/ipl-dashboard.png';
   var modal = $('#modal'), sheet = $('#sheet');
   function openModal(id) {
     var p = info[id];
     sheet.innerHTML = '<button class="x" aria-label="Close">✕</button><h3>' + p.t + '</h3><p style="margin:0;color:var(--gold);font-weight:600;font-size:.85rem">' + p.m + '</p>' +
+      (p.img ? '<img class="mshot" src="' + p.img + '" alt="' + p.t + ' screenshot" onerror="this.remove()">' : '') +
       '<h4>What I did</h4><ul>' + p.b.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
-      '<h4>Tools</h4><p>' + p.s + '</p><div class="links" style="margin-top:22px"><a class="btn primary small" href="' + gh + '" target="_blank" rel="noopener">View on GitHub</a></div>';
+      '<h4>Tools</h4><p>' + p.s + '</p><div class="links" style="margin-top:22px">' +
+      (p.live ? '<a class="btn primary small" href="' + p.live + '" target="_blank" rel="noopener">▶ Open live app</a>' : '') +
+      '<a class="btn' + (p.live ? '' : ' primary') + ' small" href="' + gh + '" target="_blank" rel="noopener">View on GitHub</a></div>';
     modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     $('.x', sheet).onclick = closeModal;
@@ -682,16 +720,19 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 
   /* skills tabs */
+  var LV = ['', 'Foundational', 'Working', 'Strong'];
   var skills = {
-    ops: ['Individual & non-individual KYC', 'Client onboarding support', 'SIP / STP registration', 'Switches', 'Redemptions', 'Lump-sum transactions', 'Client record maintenance'],
-    rep: ['MIS reporting', 'Advanced Excel', 'Power BI', 'DAX', 'Tableau', 'Data validation', 'Data cleaning', 'Performance dashboards'],
-    tech: ['Python (Pandas, NumPy)', 'SQL', 'R Programming'],
-    fin: ['Mutual fund products & NAV data', 'Goal-based SIP planning', 'Portfolio review support', 'Financial statement analysis', 'Equity valuation basics', 'Fixed income analysis']
+    ops: [['Individual & non-individual KYC', 3], ['Client onboarding support', 3], ['SIP / STP registration', 3], ['Switches', 3], ['Redemptions', 3], ['Lump-sum transactions', 3], ['Client record maintenance', 3]],
+    rep: [['MIS reporting', 3], ['Advanced Excel', 3], ['Power BI', 3], ['DAX', 2], ['Tableau', 1], ['Data validation', 2], ['Data cleaning', 2], ['Performance dashboards', 2]],
+    tech: [['Python (Pandas, NumPy)', 2], ['SQL', 2], ['R Programming', 1]],
+    fin: [['Mutual fund products & NAV data', 3], ['Goal-based SIP planning', 3], ['Portfolio review support', 2], ['Financial statement analysis', 2], ['Equity valuation basics', 1], ['Fixed income analysis', 1]]
   };
   var pane = $('#pane');
   function showTab(k) {
     pane.innerHTML = '<div class="pills">' + skills[k].map(function (s, i) {
-      return '<span class="pill" style="animation-delay:' + (i * 0.06) + 's">' + s + '</span>';
+      var bars = '';
+      for (var b = 1; b <= 3; b++) bars += '<i' + (b <= s[1] ? ' class="on"' : '') + '></i>';
+      return '<span class="pill" title="' + LV[s[1]] + '" style="animation-delay:' + (i * 0.06) + 's">' + s[0] + '<span class="lv">' + bars + '</span></span>';
     }).join('') + '</div>';
   }
   showTab('ops');
